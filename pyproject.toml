@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slicesim-6g-ppo"
+version = "0.1.0"
+description = "6G network slicing simulator with a PPO-ready Gymnasium environment"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "gymnasium>=0.29",
+  "matplotlib>=3.8",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "psutil>=5.9",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.3",
+  "simpy>=4.1",
+  "stable-baselines3>=2.3",
+  "torch>=2.0",
+]
+
+[project.scripts]
+slicesim = "slicesim.cli:main"
+slicesim-train = "slicesim.train_ppo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

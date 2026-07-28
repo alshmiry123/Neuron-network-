@@ -1,0 +1,343 @@
+metadata:
+  scenario_name: 6g_publishable_dynamic_slicing
+  units:
+    bandwidth: bps
+    coverage: meters
+    delay_tolerance: milliseconds
+settings:
+  limit_closest_base_stations: 8
+  logging: false
+  metrics_file: results/metrics.csv
+  num_clients: 1000
+  random_seed: 42
+  simulation_time: 300
+  statistics_params:
+    cooldown_ratio: 0.1
+    warmup_ratio: 0.1
+    x: {min: 0, max: 1980}
+    y: {min: 0, max: 1980}
+  plotting_params:
+    plotting: false
+    save_individual_plots: false
+    plot_save: true
+    plot_show: false
+    plot_file: results/working_map_6g.png
+    individual_plots_dir: results/plots
+    plot_file_dpi: 300
+    scatter_size: 10
+  video_recording:
+    enabled: false
+    output_path: results/simulation_video.mp4
+    fps: 10
+    dpi: 150
+clients:
+  location:
+    x: {distribution: randint, params: [0, 1980]}
+    y: {distribution: randint, params: [0, 1980]}
+  usage_frequency:
+    distribution: uniform
+    divide_scale: 1
+    params: [0.05, 0.25]
+mobility_patterns:
+  autonomous_car: {client_weight: 0.18, distribution: normal, params: [0, 25]}
+  cyclist: {client_weight: 0.07, distribution: normal, params: [0, 5]}
+  high_speed_train: {client_weight: 0.08, distribution: normal, params: [0, 50]}
+  industrial_robot: {client_weight: 0.10, distribution: normal, params: [0, 2]}
+  pedestrian: {client_weight: 0.25, distribution: normal, params: [0, 1.5]}
+  stationary: {client_weight: 0.20, distribution: normal, params: [0, 0.02]}
+  uav: {client_weight: 0.12, distribution: normal, params: [0, 15]}
+slices:
+  x_Edge_AI: {bandwidth_guaranteed: 20000000, bandwidth_max: 200000000, client_weight: 0.02749921103702663, delay_tolerance: 4, qos_class: 3, usage_pattern: {distribution: randint, params: [43828704, 292191429]}}
+  x_Factory_Radio: {bandwidth_guaranteed: 5000000, bandwidth_max: 50000000, client_weight: 0.12696547879299067, delay_tolerance: 2, qos_class: 3, usage_pattern: {distribution: randint, params: [13432998, 67165032]}}
+  x_URLLC_plus: {bandwidth_guaranteed: 10000000, bandwidth_max: 100000000, client_weight: 0.05899839261223823, delay_tolerance: 1, qos_class: 1, usage_pattern: {distribution: randint, params: [1026454, 10264612]}}
+  x_V2X: {bandwidth_guaranteed: 10000000, bandwidth_max: 100000000, client_weight: 0.31193709501901284, delay_tolerance: 3, qos_class: 2, usage_pattern: {distribution: randint, params: [20193150, 100965780]}}
+  x_XR: {bandwidth_guaranteed: 20000000, bandwidth_max: 200000000, client_weight: 0.028726929900171044, delay_tolerance: 5, qos_class: 4, usage_pattern: {distribution: randint, params: [52711789, 395338508]}}
+  x_eMBB_extreme: {bandwidth_guaranteed: 50000000, bandwidth_max: 1000000000, client_weight: 0.25877940069667965, delay_tolerance: 10, qos_class: 5, usage_pattern: {distribution: randint, params: [184980578, 1849805898]}}
+  x_mMTC_massive: {bandwidth_guaranteed: 100000, bandwidth_max: 1000000, client_weight: 0.1870934919418811, delay_tolerance: 100, qos_class: 2, usage_pattern: {distribution: randint, params: [4407, 44141]}}
+base_stations:
+  - type: macro
+    x: 1730
+    y: 900
+    coverage: 433.43402099609375
+    capacity_bandwidth: 24937443328
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: macro
+    x: 165
+    y: 1000
+    coverage: 464.8360900878906
+    capacity_bandwidth: 26403563520
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: macro
+    x: 375
+    y: 200
+    coverage: 317.4810791015625
+    capacity_bandwidth: 37068722176
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: macro
+    x: 1680
+    y: 1640
+    coverage: 521.3421630859375
+    capacity_bandwidth: 34651947008
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: macro
+    x: 880
+    y: 575
+    coverage: 509.6153259277344
+    capacity_bandwidth: 31388727296
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: macro
+    x: 990
+    y: 990
+    coverage: 328.8447570800781
+    capacity_bandwidth: 25658202112
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.08
+      x_URLLC_plus: 0.12
+      x_V2X: 0.07
+      x_XR: 0.15
+      x_eMBB_extreme: 0.35
+      x_mMTC_massive: 0.18
+  - type: micro
+    x: 60
+    y: 500
+    coverage: 251.20108032226562
+    capacity_bandwidth: 8093868032
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 1130
+    y: 105
+    coverage: 360.9466552734375
+    capacity_bandwidth: 8208834560
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 1860
+    y: 240
+    coverage: 403.4615783691406
+    capacity_bandwidth: 9375188992
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 1525
+    y: 200
+    coverage: 229.4380340576172
+    capacity_bandwidth: 8631351296
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 1310
+    y: 1000
+    coverage: 329.5535888671875
+    capacity_bandwidth: 11943493632
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 950
+    y: 1335
+    coverage: 280.81842041015625
+    capacity_bandwidth: 13012316160
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 1080
+    y: 1820
+    coverage: 287.27569580078125
+    capacity_bandwidth: 7923336704
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: micro
+    x: 580
+    y: 1730
+    coverage: 454.052490234375
+    capacity_bandwidth: 10180692992
+    ratios:
+      x_Edge_AI: 0.05
+      x_Factory_Radio: 0.05
+      x_URLLC_plus: 0.1
+      x_V2X: 0.07
+      x_XR: 0.2
+      x_eMBB_extreme: 0.45
+      x_mMTC_massive: 0.08
+  - type: pico
+    x: 90
+    y: 1560
+    coverage: 152.76882934570312
+    capacity_bandwidth: 2108614784
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 825
+    y: 970
+    coverage: 188.68087768554688
+    capacity_bandwidth: 2306616576
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 420
+    y: 510
+    coverage: 169.26669311523438
+    capacity_bandwidth: 2464105728
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 660
+    y: 1270
+    coverage: 163.67726135253906
+    capacity_bandwidth: 3680719104
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 1470
+    y: 510
+    coverage: 179.44256591796875
+    capacity_bandwidth: 2286816768
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 1320
+    y: 1300
+    coverage: 189.18516540527344
+    capacity_bandwidth: 3230247424
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 710
+    y: 80
+    coverage: 124.54279327392578
+    capacity_bandwidth: 3479051008
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
+  - type: pico
+    x: 60
+    y: 1830
+    coverage: 150.8555145263672
+    capacity_bandwidth: 2351851264
+    ratios:
+      x_Edge_AI: 0.03
+      x_Factory_Radio: 0.16
+      x_URLLC_plus: 0.27
+      x_V2X: 0.02
+      x_XR: 0.1
+      x_eMBB_extreme: 0.12
+      x_mMTC_massive: 0.3
